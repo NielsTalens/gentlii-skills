@@ -33,6 +33,7 @@ Write every subject in this exact shape:
 ```
 
 Confidence scale:
+
 - High: clear, explicit, consistent evidence
 - Medium: partial or indirect evidence
 - Low: weak, ambiguous, or minimal evidence
@@ -42,6 +43,7 @@ Omit any claim you cannot support with evidence.
 ### Contradictions
 
 Report only contradictions, inconsistencies, or tensions that are explicit or strongly implied, within or between source documents. Do not infer intent or fill gaps. Pay special attention to:
+
 - Principles vs actual examples or ideas
 - Stated constraints vs proposed solutions
 - Metrics vs expected behavior
@@ -53,24 +55,28 @@ Report only contradictions, inconsistencies, or tensions that are explicit or st
 After the subjects, add this block:
 
 ```markdown
+## Evaluation
+
 ### Completeness
 <Complete | Partial | Incomplete>
 
 ### Strength
 <High | Medium | Low>
 
-## Suggestion
+### Suggestions
 - ...
 ```
 
 **Completeness**: are all six subjects present?
+
 - Complete: all clearly present
 - Partial: some missing or weak
 - Incomplete: most missing
 
 **Strength**: how usable is the product vision? Consider specificity, alignment between needs and features, concrete business goals, clarity of differentiation, and coherence (do all elements reinforce a single direction?).
+
 - High: clear, specific, actionable
 - Medium: partially defined, some ambiguity
 - Low: vague, generic, not actionable
 
-**Suggestion**: at most 3 bullets, kept separate from extracted content and without new facts. Focus on missing elements, weak or unclear needs, features that don't clearly solve a need, lack of differentiation, and misalignment between elements. If no useful suggestion can be made, write `Not found`.
+**Suggestions**: at most 3 bullets, kept separate from extracted content and without new facts. Focus on missing elements, weak or unclear needs, features that don't clearly solve a need, lack of differentiation, and misalignment between elements. If no useful suggestion can be made, write `Not found`.

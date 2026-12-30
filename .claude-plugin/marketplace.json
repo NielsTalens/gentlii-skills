@@ -1,0 +1,15 @@
+{
+    "name": "gentlii-skills",
+    "description": "Local-first product management skills: define your product, validate features, detect drift",
+    "owner": {
+        "name": "Niels Talens",
+        "url": "https://github.com/NielsTalens"
+    },
+    "plugins": [
+        {
+            "name": "gentlii",
+            "source": "./",
+            "description": "Create a Product Definition from your product documents, validate proposed features against it, and detect drift between completed work and the definition"
+        }
+    ]
+}

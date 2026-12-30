@@ -59,19 +59,22 @@ Use this exact shape:
 
 ## Definitions
 
-**Decision**
+### Decision
+
 - Approve: strong alignment, no major conflicts
 - Revise: potentially valid, but unclear, weakly justified, or not properly scoped
 - Reject: conflicts with the vision, needs, or business goals; creates product drift
 
-**Alignment score**
+### Alignment score
+
 - 1: directly conflicts with the Product Definition
 - 2: weak alignment, major conflicts
 - 3: partial alignment, unclear or weak justification
 - 4: strong alignment with minor gaps
 - 5: fully aligned and reinforcing
 
-**Confidence**
+### Confidence
+
 - High: clear, explicit, consistent evidence
 - Medium: partial or indirect evidence
 - Low: weak, ambiguous, or minimal evidence
@@ -79,5 +82,6 @@ Use this exact shape:
 **Risks introduced**: include tensions between the feature and the Product Definition, such as automation vs control or simplicity vs completeness.
 
 **Alignment suggestions**: at most 3; the smallest changes that would make the feature acceptable. If none, write `Not found`. Use this form:
+
 - "To align more strongly with <goal/need/differentiator>, add/change/remove <...>."
 - "To better support <target group/need>, simplify/clarify/constrain <...>."
