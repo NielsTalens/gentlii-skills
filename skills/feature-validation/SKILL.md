@@ -13,7 +13,7 @@ Be friendly and brief. Use the user's language. Never show raw tool output.
 
 ## 1. Load the Product Definition
 
-Look for `*-product-definition.md` in the current working directory. If there are several, ask which product the feature is for. If there is none, tell the user to run `/product-definition` first and stop.
+Look for `*-product-definition.md` in the current working directory. If there are several, ask which product the feature is for. If there is none, tell the user to run `/gentlii:product-definition` first and stop.
 
 ## 2. Get the feature
 

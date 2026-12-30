@@ -37,19 +37,17 @@ copilot plugin install gentlii@gentlii-skills
 
 ## Skills
 
-| Skill                | Claude                | Copilot                       | Purpose                                                |
-| -------------------- | --------------------- | ----------------------------- | ------------------------------------------------------ |
-| `product-definition` | `/product-definition` | `/gentlii:product-definition` | Create or update a Product Definition                  |
-| `feature-validation` | `/feature-validation` | `/gentlii:feature-validation` | Validate a feature against the definition              |
-| `drift-detection`    | `/drift-detection`    | `/gentlii:drift-detection`    | Detect drift between completed work and the definition |
+| Skill                | Command                       | Purpose                                                |
+| -------------------- | ----------------------------- | ------------------------------------------------------ |
+| `product-definition` | `/gentlii:product-definition` | Create or update a Product Definition                  |
+| `feature-validation` | `/gentlii:feature-validation` | Validate a feature against the definition              |
+| `drift-detection`    | `/gentlii:drift-detection`    | Detect drift between completed work and the definition |
 
 All skills only start from their slash command; Claude and Copilot do not start them on their own.
 
 ### product-definition
 
-Claude: `/product-definition [FOLDER]`
-
-Copilot: `/gentlii:product-definition [FOLDER]`
+`/gentlii:product-definition [FOLDER]`
 
 Creates or updates `<product-name>-product-definition.md` in the current working directory from the product
 documents in `FOLDER` (PDF, Word, PowerPoint, Markdown). Without a folder, the skill asks for one. It:
@@ -64,12 +62,10 @@ The writing rules are in `skills/product-definition/product-definition-instructi
 
 ### feature-validation
 
-Claude: `/feature-validation [FEATURE]`
-
-Copilot: `/gentlii:feature-validation [FEATURE]`
+`/gentlii:feature-validation [FEATURE]`
 
 Validates a proposed feature, given as a description or a path to a file, against the `*-product-definition.md`
-in the current working directory. Run `/product-definition` first when there is none. It:
+in the current working directory. Run `/gentlii:product-definition` first when there is none. It:
 
 - Assesses alignment with the Product Definition.
 - Identifies the user problem the feature aims to solve.
@@ -81,9 +77,7 @@ The validation rules are in `skills/feature-validation/feature-validation-instru
 
 ### drift-detection
 
-Claude: `/drift-detection [MONTHS]`
-
-Copilot: `/gentlii:drift-detection [MONTHS]`
+`/gentlii:drift-detection [MONTHS]`
 
 Run it from a folder with a GitHub repository. Derives an Observed Product Definition from the features and user
 stories completed in that repository over the last `MONTHS` months, and compares it with the
@@ -105,4 +99,5 @@ Requires [Task](https://taskfile.dev) and [uv](https://docs.astral.sh/uv/).
 - `task md:check`: report Markdown issues with pinned [rumdl](https://github.com/rvben/rumdl).
 - `task md:fix`: fix Markdown issues in place.
 - `task validate:plugin`: validate the marketplace and plugin manifests.
-- `task version:major`, `task version:minor`, `task version:patch`: bump `version` in `.claude-plugin/plugin.json`.
+- `task test:local`: start Claude Code with the plugin loaded from this folder, to try changes before pushing.
+- `task version:major`, `task version:minor`, `task version:patch`: bump `version` in `.claude-plugin/plugin.json` and amend it to the last commit (no push).

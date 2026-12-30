@@ -65,4 +65,4 @@ updated: <today's date, YYYY-MM-DD>
 
 When updating, show the user what changed compared to the previous version and wait for their confirmation before overwriting it.
 
-End with one line: where the file is, the Completeness and Strength, and that they can run `/product-definition` again whenever their documents change.
+End with one line: where the file is, the Completeness and Strength, and that they can run `/gentlii:product-definition` again whenever their documents change.

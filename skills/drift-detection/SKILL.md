@@ -22,7 +22,7 @@ Use `$ARGUMENTS` as the number of months. If it is empty or not a whole number, 
 The period runs from `<start>` (today minus the number of months) to `<end>` (today), both as `YYYY-MM-DD`.
 Confirm the repository (`owner/repo`) and the period with the user before continuing.
 
-Look for `*-product-definition.md` in the current working directory. If there are several, ask which one to compare with. If there is none, tell the user you will only derive the Observed Product Definition, and that they can run `/product-definition` first to also detect drift.
+Look for `*-product-definition.md` in the current working directory. If there are several, ask which one to compare with. If there is none, tell the user you will only derive the Observed Product Definition, and that they can run `/gentlii:product-definition` first to also detect drift.
 
 ## 2. Get the issues
 
@@ -66,4 +66,4 @@ To apply suggestions, ask which ones. Only suggestions that update the Product D
 - Set `updated` in the frontmatter to today's date.
 - Show the user what changed and wait for their confirmation before overwriting the file.
 
-When there is no Product Definition yet, point the user to `/product-definition` to create one.
+When there is no Product Definition yet, point the user to `/gentlii:product-definition` to create one.

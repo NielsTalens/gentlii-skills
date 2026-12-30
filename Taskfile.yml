@@ -21,8 +21,15 @@ tasks:
     cmds:
       - claude plugin validate .
 
+  test:local:
+    desc: Start Claude Code with this plugin loaded from the working tree
+    interactive: true
+    cmds:
+      - claude --plugin-dir .
+
   version:*:
-    desc: Bump the plugin version (version:major, version:minor or version:patch)
+    desc: Bump the plugin version and amend it to the last commit (version:major, version:minor or version:patch)
+    silent: true
     vars:
       PART: '{{index .MATCH 0}}'
     cmds:
@@ -36,3 +43,5 @@ tasks:
         if [ -z "$new" ]; then echo "Use version:major, version:minor or version:patch"; exit 1; fi
         sed -i "s/\"version\": *\"$old\"/\"version\": \"$new\"/" "$file"
         echo "$old -> $new"
+        git add "$file"
+        git commit --amend --no-edit --quiet
