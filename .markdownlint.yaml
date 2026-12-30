@@ -1,2 +1,5 @@
 # Skill prose is written as one line per paragraph.
 MD013: false
+# Align table columns (off by default in rumdl).
+MD060:
+  enabled: true

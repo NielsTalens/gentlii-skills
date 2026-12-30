@@ -9,14 +9,30 @@ tasks:
   md:check:
     desc: Report Markdown issues
     cmds:
-      - uvx rumdl@0.4.5 check .
+      - uvx --no-build rumdl@0.4.5 check .
 
-  md:lint:
+  md:fix:
     desc: Fix Markdown issues in place
     cmds:
-      - uvx rumdl@0.4.5 check --fix .
+      - uvx --no-build rumdl@0.4.5 check --fix .
 
-  validate:
+  validate:plugin:
     desc: Validate the marketplace and plugin manifests
     cmds:
       - claude plugin validate .
+
+  version:*:
+    desc: Bump the plugin version (version:major, version:minor or version:patch)
+    vars:
+      PART: '{{index .MATCH 0}}'
+    cmds:
+      - |
+        file=.claude-plugin/plugin.json
+        old=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$file")
+        new=$(echo "$old" | awk -F. -v p='{{.PART}}' '
+          p == "major" { print $1+1 ".0.0" }
+          p == "minor" { print $1 "." $2+1 ".0" }
+          p == "patch" { print $1 "." $2 "." $3+1 }')
+        if [ -z "$new" ]; then echo "Use version:major, version:minor or version:patch"; exit 1; fi
+        sed -i "s/\"version\": *\"$old\"/\"version\": \"$new\"/" "$file"
+        echo "$old -> $new"

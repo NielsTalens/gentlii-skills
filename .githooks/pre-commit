@@ -1,8 +1,0 @@
-#!/bin/sh
-# Reminder only: never blocks the commit.
-staged=$(git diff --cached --name-only)
-if echo "$staged" | grep -q '^skills/' && ! echo "$staged" | grep -qx '.claude-plugin/plugin.json'; then
-    version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' .claude-plugin/plugin.json)
-    echo "⚠ skills/ changed, version is still $version (.claude-plugin/plugin.json). Bump it if this is a release."
-fi
-exit 0

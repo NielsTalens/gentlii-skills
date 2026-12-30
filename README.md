@@ -38,7 +38,7 @@ copilot plugin install gentlii@gentlii-skills
 ## Skills
 
 | Skill                | Claude                | Copilot                       | Purpose                                                |
-|----------------------|-----------------------|-------------------------------|--------------------------------------------------------|
+| -------------------- | --------------------- | ----------------------------- | ------------------------------------------------------ |
 | `product-definition` | `/product-definition` | `/gentlii:product-definition` | Create or update a Product Definition                  |
 | `feature-validation` | `/feature-validation` | `/gentlii:feature-validation` | Validate a feature against the definition              |
 | `drift-detection`    | `/drift-detection`    | `/gentlii:drift-detection`    | Detect drift between completed work and the definition |
@@ -101,7 +101,8 @@ The comparison rules are in `skills/drift-detection/drift-detection-compare-inst
 
 Requires [Task](https://taskfile.dev) and [uv](https://docs.astral.sh/uv/).
 
-- `task setup`: install the git hooks. The pre-commit hook reminds you to bump `version` in `.claude-plugin/plugin.json` when `skills/` changes.
+- `task setup`: install the git hooks. After each commit, a hook reminds you to bump `version` in `.claude-plugin/plugin.json` when `skills/` changes.
 - `task md:check`: report Markdown issues with pinned [rumdl](https://github.com/rvben/rumdl).
-- `task md:lint`: fix Markdown issues in place.
-- `task validate`: validate the marketplace and plugin manifests.
+- `task md:fix`: fix Markdown issues in place.
+- `task validate:plugin`: validate the marketplace and plugin manifests.
+- `task version:major`, `task version:minor`, `task version:patch`: bump `version` in `.claude-plugin/plugin.json`.

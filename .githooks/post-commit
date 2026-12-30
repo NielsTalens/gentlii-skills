@@ -1,0 +1,8 @@
+#!/bin/sh
+# Reminder only: runs after the commit, never blocks it.
+changed=$(git diff-tree --no-commit-id --name-only -r HEAD)
+if echo "$changed" | grep -q '^skills/' && ! echo "$changed" | grep -qx '.claude-plugin/plugin.json'; then
+    version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' .claude-plugin/plugin.json)
+    printf '\033[33m⚠ skills/ changed, version is still %s (.claude-plugin/plugin.json). Bump it with task version:patch (or :minor, :major).\033[0m\n' "$version"
+fi
+exit 0
