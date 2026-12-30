@@ -14,14 +14,14 @@ Drift Detection checks whether the completed work still matches it.
 
 Claude:
 
-```
+```bash
 claude plugin marketplace add NielsTalens/gentlii-skills
 claude plugin install gentlii@gentlii-skills
 ```
 
 Copilot:
 
-```
+```bash
 copilot plugin marketplace add NielsTalens/gentlii-skills
 copilot plugin install gentlii@gentlii-skills
 ```
@@ -96,3 +96,12 @@ stories completed in that repository over the last `MONTHS` months, and compares
 - Without a Product Definition, only shows the Observed Product Definition.
 
 The comparison rules are in `skills/drift-detection/drift-detection-compare-instructions.md`.
+
+## Development
+
+Requires [Task](https://taskfile.dev) and [uv](https://docs.astral.sh/uv/).
+
+- `task setup`: install the git hooks. The pre-commit hook reminds you to bump `version` in `.claude-plugin/plugin.json` when `skills/` changes.
+- `task md:check`: report Markdown issues with pinned [rumdl](https://github.com/rvben/rumdl).
+- `task md:lint`: fix Markdown issues in place.
+- `task validate`: validate the marketplace and plugin manifests.

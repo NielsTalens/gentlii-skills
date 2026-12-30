@@ -1,0 +1,22 @@
+version: '3'
+
+tasks:
+  setup:
+    desc: Install the git hooks
+    cmds:
+      - git config core.hooksPath .githooks
+
+  md:check:
+    desc: Report Markdown issues
+    cmds:
+      - uvx rumdl@0.4.5 check .
+
+  md:lint:
+    desc: Fix Markdown issues in place
+    cmds:
+      - uvx rumdl@0.4.5 check --fix .
+
+  validate:
+    desc: Validate the marketplace and plugin manifests
+    cmds:
+      - claude plugin validate .
